@@ -1,4 +1,4 @@
-// web/npm/hono-dom/dom.ts
+// dom/src/dom.ts
 
 import { query } from './query'
 import { safeArrayAccess } from '@onewhoknows/safe-access'

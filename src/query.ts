@@ -1,4 +1,4 @@
-// dom/query.ts
+// dom/src/query.ts
 
 /** 
  * - Helpful when we know an element is in the DOM and we'd love to access it 

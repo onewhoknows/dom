@@ -1,9 +1,42 @@
 {
   "name": "@onewhoknows/dom",
   "version": "1.0.0",
+  "description": "DOM query utilities",
+  "homepage": "https://github.com/onewhoknows/dom#readme",
+  "bugs": {
+    "url": "https://github.com/onewhoknows/dom/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/onewhoknows/dom.git"
+  },
+  "license": "MIT",
+  "author": "https://github.com/onewhoknows",
   "type": "module",
-  "main": "src/index.ts",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "scripts lib:typecheck",
+    "build": "scripts lib:build src/index.ts",
+    "commit": "scripts commit --steps typecheck,build"
+  },
   "dependencies": {
-    "@onewhoknows/safe-access": "github:onewhoknows/safe-access#1514bc3c86a5b7238c77eac5f4d16fbec26abf33"
+    "@onewhoknows/safe-access": "github:onewhoknows/safe-access#e6a8e5772ffa19c7d14562cc6cfe19ab3717301d"
+  },
+  "devDependencies": {
+    "@onewhoknows/scripts": "github:onewhoknows/scripts#3e8f58ab533b797d2bf0d5f595c5be2b83adce22",
+    "esbuild": "^0.28.0",
+    "typescript": "^7.0.0"
   }
 }
