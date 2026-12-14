@@ -24,12 +24,12 @@ export function dom<T_First extends HTMLElement = HTMLElement>( // Overload: var
  * Edit DOM element(s)
  * @example
   ```
-  // Mark every rendered comment as read
+  // Mark every comment as read
   dom('all', '[data-comment]')
     .onSource(el => el.classList.add('read'))
     .run()
 
-  // Clone a template and place it into the DOM
+  // Clone a template, update it and append it into the DOM
   dom('one', '#template-comment', HTMLDivElement)
     .on('[data-message]', el => el.textContent = message)
     .on('[data-name]', el => el.textContent = `${firstName} ${lastName}`)

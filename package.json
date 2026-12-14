@@ -1,7 +1,7 @@
 {
   "name": "@onewhoknows/dom",
   "version": "1.0.0",
-  "description": "DOM query utilities",
+  "description": "Chainable DOM builder and safe queries for TypeScript",
   "homepage": "https://github.com/onewhoknows/dom#readme",
   "bugs": {
     "url": "https://github.com/onewhoknows/dom/issues"
@@ -13,8 +13,8 @@
   "license": "MIT",
   "author": "https://github.com/onewhoknows",
   "type": "module",
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -27,16 +27,22 @@
     "dist"
   ],
   "scripts": {
+    "test:dev": "scripts test:dev",
+    "test:build": "scripts test:build",
+    "test:badges": "scripts test:badges",
     "typecheck": "scripts lib:typecheck",
-    "build": "scripts lib:build src/index.ts",
-    "commit": "scripts commit --steps typecheck,build"
+    "build": "scripts lib:build src/index.ts && scripts test:build",
+    "commit": "scripts commit --steps typecheck,build,test:badges"
   },
   "dependencies": {
-    "@onewhoknows/safe-access": "github:onewhoknows/safe-access#e6a8e5772ffa19c7d14562cc6cfe19ab3717301d"
+    "@onewhoknows/safe-access": "github:onewhoknows/safe-access#d23bbfd57cdc44d8b505f20eafd458d6297083af"
   },
   "devDependencies": {
-    "@onewhoknows/scripts": "github:onewhoknows/scripts#3e8f58ab533b797d2bf0d5f595c5be2b83adce22",
+    "@onewhoknows/scripts": "github:onewhoknows/scripts#643aac958a48a022c038e3f48b76d3bf1d4b6253",
+    "@vitest/coverage-v8": "^4.1.12",
     "esbuild": "^0.28.0",
-    "typescript": "^7.0.0"
+    "jsdom": "^26.0.0",
+    "typescript": "^7.0.0",
+    "vitest": "^4.1.12"
   }
 }
