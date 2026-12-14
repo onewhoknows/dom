@@ -35,8 +35,8 @@
     "build": "scripts lib:build src/index.ts && scripts test:build"
   },
   "devDependencies": {
-    "@onewhoknows/safe-access": "github:onewhoknows/safe-access#c518fd751af0db0fed7abf79e70f15f591f69590",
-    "@onewhoknows/scripts": "github:onewhoknows/scripts#cb6d4d319b869f070283307f0b255e732151c374",
+    "@onewhoknows/safe-access": "github:onewhoknows/safe-access#2518b306d444c9f4be4d113c0a0dddb568aba0ad",
+    "@onewhoknows/scripts": "github:onewhoknows/scripts#7631f2c22a330fa1732e0379cb5ab736468b1252",
     "@vitest/coverage-v8": "^5.0.0",
     "esbuild": "^0.28.0",
     "jsdom": "^31.0.0",
