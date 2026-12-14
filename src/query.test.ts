@@ -1,3 +1,5 @@
+// dom/src/query.test.ts
+
 import { query } from './query'
 import { describe, it, expect, beforeEach } from 'vitest'
 

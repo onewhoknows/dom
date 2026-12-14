@@ -1,8 +1,8 @@
 # @onewhoknows/dom
 
-![Coverage](badges/coverage-total.svg)
+![Coverage](vitest/badge.svg)
 
-DOM manipulation is scary because HTML and TypeScript live in two different files that can drift apart over time. `document.querySelector('#foo')` returns `Element | null`, so TypeScript forces us to handle the null case at *every* call site — even when we know the element is there. The result is either a pile of boilerplate:
+DOM manipulation is scary because HTML and TypeScript live in two different files that can drift apart over time. `document.querySelector('#foo')` returns `Element | null`, so TypeScript forces us to handle the null case at *every* call site, even when we know the element is there. The result is either a pile of boilerplate:
 
 ```ts
 const el = document.querySelector<HTMLDivElement>('#comment')

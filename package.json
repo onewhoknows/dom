@@ -29,20 +29,18 @@
   "scripts": {
     "test:dev": "scripts test:dev",
     "test:build": "scripts test:build",
-    "test:badges": "scripts test:badges",
+    "test:badge": "scripts test:badge",
     "typecheck": "scripts lib:typecheck",
-    "build": "scripts lib:build src/index.ts && scripts test:build",
-    "commit": "scripts commit --steps typecheck,build,test:badges"
-  },
-  "dependencies": {
-    "@onewhoknows/safe-access": "github:onewhoknows/safe-access#d23bbfd57cdc44d8b505f20eafd458d6297083af"
+    "commit": "scripts commit --steps typecheck,build,test:badge",
+    "build": "scripts lib:build src/index.ts && scripts test:build"
   },
   "devDependencies": {
-    "@onewhoknows/scripts": "github:onewhoknows/scripts#643aac958a48a022c038e3f48b76d3bf1d4b6253",
-    "@vitest/coverage-v8": "^4.1.12",
+    "@onewhoknows/safe-access": "github:onewhoknows/safe-access#c518fd751af0db0fed7abf79e70f15f591f69590",
+    "@onewhoknows/scripts": "github:onewhoknows/scripts#cb6d4d319b869f070283307f0b255e732151c374",
+    "@vitest/coverage-v8": "^5.0.0",
     "esbuild": "^0.28.0",
-    "jsdom": "^26.0.0",
+    "jsdom": "^31.0.0",
     "typescript": "^7.0.0",
-    "vitest": "^4.1.12"
+    "vitest": "^5.0.0"
   }
 }
