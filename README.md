@@ -2,23 +2,9 @@
 
 ![Coverage](vitest/badge.svg)
 
-DOM manipulation is scary because HTML and TypeScript live in two different files that can drift apart over time. `document.querySelector('#foo')` returns `Element | null`, so TypeScript forces us to handle the null case at *every* call site, even when we know the element is there. The result is either a pile of boilerplate:
+`query()` provides typed html element access without the boilerplate AND `dom()` provides chainable query, clone and/or mutate
 
-```ts
-const el = document.querySelector<HTMLDivElement>('#comment')
-if (!el) throw new Error('missing #comment')
-el.textContent = message
-```
-
-…or a `!` that turns off the safety you wanted in the first place:
-
-```ts
-document.querySelector<HTMLDivElement>('#comment')!.textContent = message
-```
-
-
-
-## `query()` — typed element access without the boilerplate
+## `query()`
 
 ```ts
 import { query } from '@onewhoknows/dom'
@@ -54,7 +40,7 @@ const card = query<HTMLDivElement>('#card').one()
 const profiles = query<HTMLAnchorElement>('[data-profile]').root(card).all()
 ```
 
-## `dom()` — chainable query + clone + mutate
+## `dom()`
 
 ```ts
 import { dom } from '@onewhoknows/dom'

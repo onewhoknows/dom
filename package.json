@@ -1,7 +1,7 @@
 {
   "name": "@onewhoknows/dom",
   "version": "1.0.0",
-  "description": "Chainable DOM builder and safe queries for TypeScript",
+  "description": "query() provides typed html element access without the boilerplate AND dom() provides chainable query, clone and/or mutate",
   "homepage": "https://github.com/onewhoknows/dom#readme",
   "bugs": {
     "url": "https://github.com/onewhoknows/dom/issues"
