@@ -37,7 +37,7 @@ export function dom<T_First extends HTMLElement = HTMLElement>( // Overload: var
     .run()
   ```
  * @param variant Would we love to get edit one parent element OR all elements that match a selector
- * @param source As a string we'll pass it to querySelector all, also supports the return value from `@hono-dom's` `id()`, `dataset()`, `field()` and `className()`
+ * @param source As a string we'll pass it to query() or an HTMLElement
  * @param templateFirstChildClass The element's w/in a `<template />` cannot be queried via `querySelectorAll()`, define this to let us know that we are altering an element w/in `<template />` to let us know what html element it is (e.g., `HTMLDivElement`)
  */
 export function dom(

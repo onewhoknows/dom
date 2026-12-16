@@ -1,8 +1,13 @@
 {
   "name": "@onewhoknows/dom",
   "version": "1.0.0",
-  "description": "query() provides typed html element access without the boilerplate AND dom() provides chainable query, clone and/or mutate",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "author": "https://github.com/onewhoknows",
   "homepage": "https://github.com/onewhoknows/dom#readme",
+  "description": "query() provides typed html element access without the boilerplate AND dom() provides chainable query, clone and/or mutate",
   "bugs": {
     "url": "https://github.com/onewhoknows/dom/issues"
   },
@@ -10,11 +15,6 @@
     "type": "git",
     "url": "git+https://github.com/onewhoknows/dom.git"
   },
-  "license": "MIT",
-  "author": "https://github.com/onewhoknows",
-  "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -26,6 +26,9 @@
     "src",
     "dist"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "test:dev": "scripts test:dev",
     "test:build": "scripts test:build",
@@ -35,8 +38,8 @@
     "build": "scripts lib:build src/index.ts && scripts test:build"
   },
   "devDependencies": {
-    "@onewhoknows/safe-access": "github:onewhoknows/safe-access#2518b306d444c9f4be4d113c0a0dddb568aba0ad",
-    "@onewhoknows/scripts": "github:onewhoknows/scripts#7631f2c22a330fa1732e0379cb5ab736468b1252",
+    "@onewhoknows/safe-access": "github:onewhoknows/safe-access#d6f4832735c9d0b76f74c5647c6d75083ef7d571",
+    "@onewhoknows/scripts": "github:onewhoknows/scripts#683ab1f275fbb05a09244a1d15ecb72b644f5662",
     "@vitest/coverage-v8": "^5.0.0",
     "esbuild": "^0.28.0",
     "jsdom": "^31.0.0",
