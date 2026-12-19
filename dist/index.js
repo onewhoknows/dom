@@ -27,14 +27,8 @@ var QueryReturn = class {
   }
 };
 
-// node_modules/@onewhoknows/safe-access/dist/index.js
-function safeArrayAccess(arr, i) {
-  const v = arr[i];
-  if (v === void 0) throw new RangeError(`index ${i} out of bounds`);
-  return v;
-}
-
 // src/dom.ts
+import { safeArrayAccess } from "@onewhoknows/safe-access";
 function dom(variant, source, templateFirstChildClass) {
   return new DomBuilder(variant, source, templateFirstChildClass);
 }

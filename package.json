@@ -7,7 +7,7 @@
   "types": "./dist/index.d.ts",
   "author": "https://github.com/onewhoknows",
   "homepage": "https://github.com/onewhoknows/dom#readme",
-  "description": "query() provides typed html element access without the boilerplate AND dom() provides chainable query, clone and/or mutate",
+  "description": "Find DOM elements, update them and throw clear TypeScript errors when an element is missing",
   "bugs": {
     "url": "https://github.com/onewhoknows/dom/issues"
   },
@@ -19,27 +19,28 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
-    },
-    "./package.json": "./package.json"
+    }
   },
-  "files": [
-    "src",
-    "dist"
-  ],
   "publishConfig": {
     "access": "public"
   },
+  "files": [
+    "src",
+    "dist",
+    "!src/**/*.test.ts",
+    "vitest/badge.svg",
+    "vitest/vitest.config.ts"
+  ],
   "scripts": {
-    "test:dev": "scripts test:dev",
-    "test:build": "scripts test:build",
-    "test:badge": "scripts test:badge",
-    "typecheck": "scripts lib:typecheck",
-    "commit": "scripts commit --steps typecheck,build,test:badge",
-    "build": "scripts lib:build src/index.ts && scripts test:build"
+    "prepublishOnly": "npm run build",
+    "pack": "npm run build && scripts lib:pack",
+    "lib:build": "scripts lib:build src/index.ts",
+    "git:push": "npm run build && scripts git:push",
+    "build": "npm run lib:build && scripts test:build"
   },
   "devDependencies": {
-    "@onewhoknows/safe-access": "github:onewhoknows/safe-access#d6f4832735c9d0b76f74c5647c6d75083ef7d571",
-    "@onewhoknows/scripts": "github:onewhoknows/scripts#683ab1f275fbb05a09244a1d15ecb72b644f5662",
+    "@onewhoknows/safe-access": "^1.0.0",
+    "@onewhoknows/scripts": "^1.0.0",
     "@vitest/coverage-v8": "^5.0.0",
     "esbuild": "^0.28.0",
     "jsdom": "^31.0.0",
